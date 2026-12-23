@@ -1673,3 +1673,22 @@ img.paper-range,img.folio-range{object-fit:fill}
  .tea-table .table-foot{gap:7px}
  .tea-table .table-foot button{font-size:14px}
 }
+
+/* WebKit can return visible focus to a cup after a touch selection. */
+.tea-table .chooser:focus-visible{box-shadow:none;outline:none}
+.tea-table .chooser:focus-visible .tea-label{color:var(--seal)}
+.tea-table .chooser:focus-visible .porcelain:after{
+ content:'';position:absolute;pointer-events:none;inset:2%;border-radius:50%;
+ outline:2px solid #8a4930;outline-offset:1px;box-shadow:0 0 0 1px #fff6dc
+}
+.tea-table .cup-hover{
+ width:3.65em;height:3.65em;display:grid;place-items:center;
+ padding:0;line-height:1.35;background:#452e1bca
+}
+.tea-table .chooser:focus-visible .cup-hover{opacity:0}
+@media(hover:hover) and (pointer:fine){
+ .tea-table .chooser .porcelain:hover .cup-hover{opacity:1}
+}
+@media(hover:none),(pointer:coarse){
+ .tea-table .cup-hover{display:none}
+}
